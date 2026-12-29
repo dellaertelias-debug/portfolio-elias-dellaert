@@ -520,11 +520,11 @@ a {
   margin: 0 0 4px -22px;
 }
 
-.footer__social img:first-child {
+.footer__social a img {
   width: 80px;
 }
 
-.footer__social img:last-child {
+.footer__social > img {
   width: 64px;
 }
 
