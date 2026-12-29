@@ -1,0 +1,665 @@
+/* ==========================================================================
+   Portfolio Elias Dellaert
+   1. Variabelen  2. Basis  3. Header  4. Hero  5. Titels  6. Projectkaarten
+   7. Knop  8. Over mij  9. Projectpagina  10. Contact  11. Footer
+   12. Tablet  13. Mobiel
+   ========================================================================== */
+
+/* 1. Variabelen ----------------------------------------------------------- */
+:root {
+  --black: #000;
+  --white: #fff;
+  --grey: #a09f9f;
+
+  --font-title: "Anton", sans-serif;
+  --font-script: "Great Vibes", cursive;
+  --font-body: "Alata", sans-serif;
+
+  --page-width: 940px;
+  --page-margin: 24px;
+  --header-height: 80px;
+  --radius: 26px;
+}
+
+/* 2. Basis ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  /* Animaties die van buiten het scherm komen, geven zo geen scrollbalk */
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, dl, dd, ul, figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid #4a90ff;
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(var(--page-width), 100% - 2 * var(--page-margin));
+  margin-inline: auto;
+}
+
+/* 3. Header --------------------------------------------------------------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding-inline: clamp(var(--page-margin), 11.25vw, 160px);
+  background: var(--black);
+  color: var(--white);
+}
+
+.header__logo {
+  font-family: var(--font-script);
+  font-size: 40px;
+}
+
+.header__nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header__nav a {
+  transition: transform 0.4s ease-out;
+}
+
+.header__nav a:hover {
+  transform: scale(1.2);
+}
+
+/* 4. Hero ----------------------------------------------------------------- */
+.hero {
+  height: 480px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.hero__inner {
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.hero__text {
+  padding-top: 71px;
+}
+
+.hero__title {
+  font-family: var(--font-title);
+  font-size: 160px;
+  line-height: 160px;
+}
+
+.hero__subtitle {
+  margin-top: -2px;
+  font-family: var(--font-script);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 44px;
+  text-decoration: underline 2px;
+  text-underline-position: under;
+}
+
+.hero__name {
+  margin-top: 90px;
+  font-size: 19.5px;
+}
+
+.hero__role {
+  color: var(--grey);
+  font-family: Arial, sans-serif;
+}
+
+.hero__photo {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  flex-shrink: 0;
+  width: 320px;
+  margin-right: -62px;
+  pointer-events: none;
+}
+
+.hero--about .hero__inner {
+  justify-content: center;
+}
+
+.hero--about .hero__photo {
+  align-self: flex-start;
+  /* De hand op de foto leunt tegen de titel */
+  margin-right: -64px;
+}
+
+/* 5. Titels --------------------------------------------------------------- */
+.section-title {
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.section-title__main {
+  font-family: var(--font-title);
+  font-size: 80px;
+  line-height: 44px;
+}
+
+.section-title__script {
+  margin-top: 14px;
+  font-family: var(--font-script);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 44px;
+  text-decoration: underline;
+  text-underline-position: under;
+}
+
+/* 6. Projectkaarten ------------------------------------------------------- */
+.projects {
+  padding-top: 70px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 320px);
+  justify-content: center;
+  gap: 38px 21px;
+  margin-top: 88px;
+}
+
+.cards--home {
+  column-gap: 29px;
+  margin-top: 75px;
+}
+
+.card {
+  display: block;
+}
+
+.card__media {
+  position: relative;
+}
+
+.card__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+}
+
+.card__arrow {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--black);
+}
+
+.card__arrow img {
+  width: 64px;
+  max-width: none;
+  rotate: -30deg;
+}
+
+.card__title {
+  margin-top: 12px;
+  font-family: var(--font-title);
+  font-size: 18px;
+  line-height: 20px;
+}
+
+/* Pijltjes bewegen zolang je over de kaart of knop hovert */
+.card:hover .card__arrow img,
+.button:hover img,
+.view-link:hover img {
+  animation: nudge 0.5s ease-out infinite alternate;
+}
+
+.button:hover img {
+  --nudge-y: 0;
+}
+
+@keyframes nudge {
+  to {
+    translate: 3px var(--nudge-y, -3px);
+  }
+}
+
+/* 7. Knop ----------------------------------------------------------------- */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: 32px;
+  padding: 0 14px 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--black);
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.button img {
+  width: 24px;
+}
+
+.projects .button {
+  margin: 32px auto 0;
+}
+
+/* 8. Over mij ------------------------------------------------------------- */
+.about {
+  display: flex;
+  gap: 29px;
+  width: min(989px, 100% - 2 * var(--page-margin));
+  margin: 40px auto 0;
+}
+
+.about__bio {
+  flex: 0 1 560px;
+  min-height: 240px;
+  padding-right: 12px;
+  border-right: 2px solid var(--black);
+}
+
+.about__bio p + p {
+  margin-top: 20px;
+}
+
+.about__studies {
+  flex: 0 1 400px;
+  padding-top: 20px;
+}
+
+.about__studies h2 {
+  margin-bottom: 10px;
+  font-family: var(--font-title);
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.about__studies dd + dt {
+  margin-top: 20px;
+}
+
+.about__studies dt {
+  font-weight: 700;
+}
+
+.about__cta {
+  width: min(989px, 100% - 2 * var(--page-margin));
+  margin: 25px auto 0;
+}
+
+/* 9. Projectpagina -------------------------------------------------------- */
+.project {
+  display: flex;
+  gap: 40px;
+  padding-top: 40px;
+}
+
+.project__image {
+  flex: 0 1 500px;
+}
+
+.project__image img {
+  width: 100%;
+}
+
+.project__text {
+  flex: 0 1 400px;
+}
+
+.project__title {
+  font-family: var(--font-title);
+  font-size: 38px;
+  line-height: 44px;
+}
+
+.project__subtitle {
+  margin-top: 4px;
+  font-family: var(--font-script);
+  font-size: 39px;
+  font-weight: 700;
+  line-height: 30px;
+  text-decoration: underline 2px;
+  text-underline-position: under;
+}
+
+.project__description {
+  margin-top: 20px;
+}
+
+.project__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 36px;
+  margin-top: 10px;
+}
+
+.project__info div {
+  display: flex;
+  gap: 10px;
+}
+
+.project__info dt {
+  font-weight: 700;
+}
+
+.project__info a:not(.view-link) {
+  color: #00f;
+  text-decoration: underline;
+}
+
+.view-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.view-link img {
+  width: 16px;
+  rotate: -30deg;
+}
+
+.project__tools h2 {
+  margin: 22px 0 10px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.project__tools ul {
+  display: flex;
+  align-items: center;
+}
+
+.project__tools img {
+  width: 48px;
+}
+
+.project__tools .tool--medium {
+  width: 56px;
+}
+
+.project__tools .tool--wide {
+  width: 85px;
+}
+
+/* 10. Contact ------------------------------------------------------------- */
+.contact {
+  padding: 40px 0 15px;
+}
+
+.contact .section-title__main {
+  font-size: 64px;
+}
+
+.contact .section-title__script {
+  margin-top: 10px;
+}
+
+.form {
+  width: min(640px, 100%);
+  margin: 50px auto 0;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 700;
+}
+
+.form input,
+.form textarea {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 0;
+  font: inherit;
+}
+
+.form textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+.form input:focus,
+.form textarea:focus {
+  border-color: #3898ec;
+  outline: 0;
+}
+
+.form .button {
+  margin: 27px auto 0;
+}
+
+.form__status {
+  min-height: 20px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+/* 11. Footer -------------------------------------------------------------- */
+.footer {
+  min-height: 368px;
+  margin-top: 150px;
+  padding-block: 131px 60px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.projects + .footer {
+  margin-top: 182px;
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer__title {
+  margin: 20px 0 10px;
+  font-family: var(--font-script);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 128px;
+}
+
+.footer__contact {
+  width: 160px;
+}
+
+.footer__social {
+  display: flex;
+  align-items: center;
+  margin: 0 0 4px -22px;
+}
+
+.footer__social img:first-child {
+  width: 80px;
+}
+
+.footer__social img:last-child {
+  width: 64px;
+}
+
+.footer__mail {
+  font-family: Arial, sans-serif;
+  font-style: normal;
+}
+
+.footer__mail a {
+  display: block;
+}
+
+/* 12. Tablet -------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .footer__contact {
+    width: auto;
+  }
+
+  .cards,
+  .cards--home {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+    width: min(720px, 100% - 2 * var(--page-margin));
+    margin-inline: auto;
+  }
+
+  .hero__photo {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__title {
+    font-size: 112px;
+  }
+
+  .hero__photo {
+    width: 260px;
+  }
+
+  .hero--about .hero__photo {
+    margin-right: -52px;
+  }
+}
+
+/* 13. Mobiel -------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .hero__title {
+    font-size: clamp(76px, 22vw, 112px);
+    line-height: 1.2;
+  }
+
+  .hero__inner {
+    position: relative;
+  }
+
+  .hero__text {
+    padding-top: 36px;
+  }
+
+  .hero__name {
+    margin-top: 150px;
+  }
+
+  .hero__photo {
+    position: absolute;
+    right: -24px;
+    bottom: 0;
+    width: 230px;
+  }
+
+  .hero--about .hero__photo {
+    right: -24px;
+    width: 200px;
+    margin-right: 0;
+  }
+
+  .hero--about .hero__inner {
+    justify-content: flex-start;
+  }
+
+  .about,
+  .project {
+    flex-direction: column;
+  }
+
+  .about__bio,
+  .about__studies,
+  .project__image,
+  .project__text {
+    flex-basis: auto;
+  }
+
+  .about__bio {
+    padding: 0 0 24px;
+    border-right: 0;
+    border-bottom: 2px solid var(--black);
+  }
+
+  .about__studies {
+    padding-top: 0;
+  }
+
+  .footer,
+  .projects + .footer {
+    min-height: 0;
+    margin-top: 80px;
+    padding-top: 60px;
+  }
+}
+
+@media (max-width: 479px) {
+  .header__nav {
+    gap: 16px;
+  }
+
+  .section-title__main {
+    font-size: 60px;
+  }
+
+  .contact .section-title__main {
+    font-size: 56px;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    gap: 32px;
+  }
+}
+
+/* Bezoekers die weinig beweging willen, krijgen geen animaties */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

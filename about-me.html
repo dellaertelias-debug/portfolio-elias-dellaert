@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About me | Elias Dellaert</title>
+  <meta name="description" content="Elias Dellaert studeert Digitale Vormgeving en ontwerpt digitaal en grafisch werk.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alata&family=Anton&family=Great+Vibes&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header" data-enter='{"yPercent": -100}'>
+    <a class="header__logo" href="index.html">Elias</a>
+    <nav class="header__nav" aria-label="Hoofdmenu">
+      <a href="about-me.html" aria-current="page">About me</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero--about">
+      <div class="container hero__inner">
+        <div class="hero__photo" data-enter='{"scale": 0}'>
+          <img src="https://cdn.prod.website-files.com/6a1b48d1b64434fd517dceee/6a1b4fc2edaee5a60b4d05d0_IMG_0413-3.png" alt="Elias Dellaert leunt met zijn hand tegen de titel" width="1536" height="2048">
+        </div>
+        <div class="hero__text">
+          <h1 class="hero__title" data-enter='{"xPercent": 200}'>About</h1>
+          <p class="hero__subtitle" data-enter='{"yPercent": -100, "opacity": 0, "duration": 0.5, "delay": 0.7}'>Me</p>
+          <p class="hero__name" data-enter='{"scale": 0, "duration": 0.5, "delay": 0.6}'>Elias Dellaert</p>
+          <p class="hero__role" data-enter='{"scale": 0, "duration": 0.5, "delay": 0.6}'>Graphic designer</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="about__bio" data-reveal='{"xPercent": -150, "opacity": 0}'>
+        <p>Ik ben <strong>Elias Dellaert</strong>,<br>
+          Creatief bezig zijn is voor mij geen keuze, maar iets dat vanzelf gebeurt. Of het nu gaat om schetsen, dingen maken of digitaal experimenteren ik ben graag bezig en ontdek voortdurend nieuwe manieren om ideeën vorm te geven. Momenteel studeer ik Digitale Vormgeving.</p>
+        <p>Met een achtergrond in Grafimedia en eerdere ervaring in digital design heb ik een brede basis opgebouwd, waardoor ik ontwerp zowel visueel als technisch kan bekijken.<br>
+          Ik heb mijn plek gevonden binnen de digitale designwereld en haal energie uit het creëren van ontwerpen die niet alleen goed ogen, maar ook logisch en gebruiksvriendelijk zijn.</p>
+      </div>
+      <div class="about__studies" data-reveal='{"xPercent": 150, "opacity": 0}'>
+        <h2>Mijn studies</h2>
+        <dl>
+          <dt>2019 - 2021</dt>
+          <dd>Natuurwetenschappen - Erasmus de pinte</dd>
+          <dt>2021 - 2025</dt>
+          <dd>Grafiemedia - Donbosco Sint-Denijs Westrem</dd>
+          <dt>2025 - 2026</dt>
+          <dd>Grafische vormgeving - Artevelde hogeschool</dd>
+        </dl>
+      </div>
+    </section>
+
+    <div class="about__cta">
+      <a class="button" href="contact.html" data-enter='{"scale": 0}'>Contacteer me <img src="https://cdn.prod.website-files.com/6a1b48d1b64434fd517dceee/6a1b5bc6ce7c60654d421ec8_pijl%20wit.png" alt="" width="842" height="596"></a>
+    </div>
+  </main>
+
+  <footer class="footer" data-enter='{"yPercent": 100, "opacity": 0}'>
+    <div class="container footer__inner">
+      <div>
+        <h2 class="footer__title">About me</h2>
+        <nav class="footer__nav" aria-label="Footermenu">
+          <a href="about-me.html" aria-current="page">About</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <div class="footer__contact">
+        <!-- TODO: zet hier links rond naar je LinkedIn- en Instagramprofiel -->
+        <div class="footer__social">
+          <img src="https://cdn.prod.website-files.com/6a1b48d1b64434fd517dceee/6a1b628c28c89451e42c9d09_insta%20en%20linkedin%20wit-02-02.png" alt="LinkedIn" width="842" height="596">
+          <img src="https://cdn.prod.website-files.com/6a1b48d1b64434fd517dceee/6a1b628c7a1f0df596199c42_insta%20en%20linkedin%20wit-02-01.png" alt="Instagram" width="842" height="596">
+        </div>
+        <address class="footer__mail">
+          <a href="mailto:dellaertelias@gmail.com">dellaertelias@gmail.com</a>
+          <a href="mailto:eliadell@student.arteveldehs.be">eliadell@student.arteveldehs.be</a>
+        </address>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

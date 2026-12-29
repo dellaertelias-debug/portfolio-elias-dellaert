@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Elias Dellaert</title>
+  <meta name="description" content="Neem contact op met Elias Dellaert.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alata&family=Anton&family=Great+Vibes&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header" data-enter='{"yPercent": -100}'>
+    <a class="header__logo" href="index.html">Elias</a>
+    <nav class="header__nav" aria-label="Hoofdmenu">
+      <a href="about-me.html">About me</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container contact">
+      <div class="section-title" data-enter='{"xPercent": -260, "rotation": -30, "duration": 0.7}'>
+        <h1 class="section-title__main">Contacteer</h1>
+        <p class="section-title__script">Me</p>
+      </div>
+
+      <!-- data-mail is het adres waar berichten naartoe gaan -->
+      <form class="form" name="contact" data-mail="eliadell@student.arteveldehs.be" data-enter='{"xPercent": 200, "rotation": 20, "duration": 0.7}'>
+        <label for="voornaam">Voornaam</label>
+        <input id="voornaam" name="voornaam" type="text" autocomplete="given-name" maxlength="256">
+
+        <label for="familienaam">Familienaam</label>
+        <input id="familienaam" name="familienaam" type="text" autocomplete="family-name" maxlength="256">
+
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="256" required>
+
+        <label for="bericht">Bericht</label>
+        <textarea id="bericht" name="bericht" required></textarea>
+
+        <button class="button" type="submit">Verstuur <img src="https://cdn.prod.website-files.com/6a1b48d1b64434fd517dceee/6a1b5bc6ce7c60654d421ec8_pijl%20wit.png" alt="" width="842" height="596"></button>
+        <p class="form__status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer" data-enter='{"yPercent": 100, "opacity": 0}'>
+    <div class="container footer__inner">
+      <div>
+        <h2 class="footer__title">Contact</h2>
+        <nav class="footer__nav" aria-label="Footermenu">
+          <a href="about-me.html">About</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+      </div>
+      <div class="footer__contact">
+        <!-- TODO: zet hier links rond naar je LinkedIn- en Instagramprofiel -->
+        <div class="footer__social">
+          <img src="https://cdn.prod.website-files.com/6a1b48d1b64434fd517dceee/6a1b628c28c89451e42c9d09_insta%20en%20linkedin%20wit-02-02.png" alt="LinkedIn" width="842" height="596">
+          <img src="https://cdn.prod.website-files.com/6a1b48d1b64434fd517dceee/6a1b628c7a1f0df596199c42_insta%20en%20linkedin%20wit-02-01.png" alt="Instagram" width="842" height="596">
+        </div>
+        <address class="footer__mail">
+          <a href="mailto:dellaert@gmail.com">dellaert@gmail.com</a>
+          <a href="mailto:eliadell@student.arteveldehs.be">eliadell@student.arteveldehs.be</a>
+        </address>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
